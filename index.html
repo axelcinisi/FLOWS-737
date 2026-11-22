@@ -13948,10 +13948,13 @@
 
 
     // =========================================================
-    // IPAD OFFLINE PWA SERVICE WORKER REGISTRATION
+    // IPAD OFFLINE PWA SERVICE WORKER REGISTRATION (v2)
     // =========================================================
     (function registerOfflinePwa() {
       const badge = document.getElementById("pwaOfflineBadge");
+      const isStandalone = window.navigator.standalone === true ||
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
         if (badge) {
           badge.style.display = "inline-flex";
@@ -13963,11 +13966,18 @@
           navigator.serviceWorker.register("./sw.js", { scope: "./" })
             .then(reg => {
               const markReady = () => {
-                if (badge) {
-                  badge.style.display = "inline-flex";
-                  badge.textContent = "✈️ Offline Listo";
+                if (!badge) return;
+                badge.style.display = "inline-flex";
+                if (isStandalone) {
+                  badge.textContent = "✈️ Offline Listo (App)";
+                  badge.title = "Guardado en la App del iPad — ya podés activar Modo Avión";
                   badge.style.background = "#14532d";
                   badge.style.borderColor = "#4ade80";
+                } else {
+                  badge.textContent = "📲 Agregá a Inicio y abrí 1x con Wi-Fi";
+                  badge.title = "En iPadOS: después de Agregar a Inicio, abrí el ícono 1 vez CON Wi-Fi para que guarde su propio caché offline";
+                  badge.style.background = "#1e3a8a";
+                  badge.style.borderColor = "#60a5fa";
                 }
               };
               if (reg.active) markReady();
@@ -13986,7 +13996,6 @@
         });
       }
     })();
-
   </script>
 </body>
 </html>
