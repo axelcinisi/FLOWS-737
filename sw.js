@@ -1,4 +1,4 @@
-const CACHE_NAME = 'b737-max-copa-pwa-v4';
+const CACHE_NAME = 'b737-max-copa-pwa-v7';
 
 function cleanResponse(resp) {
   if (!resp || !resp.redirected) return Promise.resolve(resp);
